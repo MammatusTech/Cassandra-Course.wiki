@@ -841,8 +841,17 @@ gradle copyDist
 
 To test/run it:
 
+####Run the installed app
 ```bash
 opt/todocass/bin/todocass
+```
+Note in order for this to work Cassandra has to running:
+
+####Run Cassandra
+
+```bash
+cd cassandra
+bin/cassandra -f
 ```
 
 You should get the following:
@@ -1048,4 +1057,3 @@ This is it we have introduced cassandra, demonstrated how it works with `cqlsh`,
 
 
  
-
