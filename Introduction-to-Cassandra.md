@@ -262,23 +262,23 @@ public class TodoItem {
     }
 ```
 
-We will create three `todoitem` objects, post them to a cassandra table via java, then do CRUD operations on them.
-in detail this this is what will do:
+We will create three `TodoItem` objects, post them to a Cassandra table via Java, then do CRUD operations on them.
+In detail this this is what will do:
 
-- post the three items to casssandra
-- query what we have posted
-- update one of them 
-- query all data to compare
-- delete one item 
-- query all data to compare
-- delete all the data from the table
-- query again.
+- Post the three items to Cassandra
+- Query what we have posted
+- Update one of them 
+- Query all data again to compare
+- Delete one item 
+- Query all data again to compare 
+- Delete all the data from the table
+- Query again.
 
-####let's get started
+####Let's get started
 
-With your IDEA create a new java project `cassnadra-crud` with a gradle application plugin.
+With your IDEA create a new Java project `cassnadra-crud` that has a Gradle application plug-in.
 
-Using gradle import the following dependencies with `build.gradle`
+Using Gradle import the following dependencies.
 
 ####build.gradle Listing
 
@@ -306,8 +306,8 @@ mainClassName = "com.example.Main"
 dependencies {
 
 
-    compile 'com.datastax.cassandra:cassandra-driver-core:2.1.5'
-    compile 'org.apache.cassandra:cassandra-all:2.1.5'
+    compile 'com.datastax.cassandra:cassandra-driver-core:2.2.3'
+    compile 'org.apache.cassandra:cassandra-all:2.2.3'
 
     testCompile "junit:junit:4.11"
     testCompile "org.slf4j:slf4j-simple:[1.7,1.8)"
@@ -386,14 +386,12 @@ To enable logback and avoid errors, add `logback.xml` under `~/src/main/resource
 </configuration>
 ```
 
-
 After you do the above and run later you will notice that a directory `var/logging/logs` will be created, this is where the logs will be stored.
 
 ```xml
 <file>var/logging/logs</file>
 ```
 
- 
 Make a class `TodoItem`, this will hold the `todoitem` object:
 
 ####TodoItem.java Listing 
@@ -401,12 +399,8 @@ Make a class `TodoItem`, this will hold the `todoitem` object:
 ```java
 package com.example;
 
-
 import java.time.LocalDateTime;
 
-/**
- * Created by fadi on 5/17/15.
- */
 public class TodoItem {
 
 
@@ -461,7 +455,7 @@ public class TodoItem {
 
 Create a class `Main`, this is where will do the CRUD operations, lets explain it a bit.
 
-The process of doing CRUD operations on cassandra's data via java is as follows:
+The process of doing CRUD operations on Cassandra's data via Java is as follows:
 
 - Create a cluster instance and add a contact point to it which is our localhost in this example
 
@@ -477,7 +471,7 @@ The process of doing CRUD operations on cassandra's data via java is as follows:
 Session session = cluster.connect();
 ```
 
-Now we are connected to cassandra, note in order to talk with cassandra we need to know CQL (cassandra query language), it is heavily syntax sensitive, in this example will go over a few commands, which are probably needed the most for normal operations.
+Now we are connected to Cassandra, note in order to talk with Cassandra we need to know CQL (Cassandra query language), it is heavily syntax sensitive, in this example will go over a few commands, which are probably needed the most for normal operations.
 
 - Create a keyspace called todolist, this is where data tables are located.
 
@@ -487,9 +481,9 @@ String keyspace = "CREATE KEYSPACE IF NOT EXISTS todolist  WITH replication = {'
 session.execute(keyspace);
 ```
 
-Note `session.excute() will send the commands to cassandra, the tricky part is to get the string syntax correct to execute properly.
+Note `session.excute() will send the commands to Cassandra, the tricky part is to get the string syntax correct to execute properly.
 
-- Use the keyspace todolist, enables the keyspace:
+- Use the keyspace todolist:
 
 ```java
 //using the KeySpace
@@ -509,7 +503,7 @@ session.execute("USE todolist");
 
 Now we have a table that has four fields; ID of type text this is also the index of the table you can access items by providing this ID, Description of type text, category of type text, and Date of type timestamp; these fields match the `TodoItem` fields since we are going to store them here.
 
-- Now we are ready to post some data to cassandra's table to do so, create three `todoitem` items:
+- Now we are ready to post some data to Cassandra's table to do so, create three `todoitem` items:
 
 ```java          
 TodoItem item = new TodoItem("George", "Buy a new computer", "Shopping");
@@ -546,13 +540,13 @@ In order to match CQL syntax for posting data, we made the `toString()` method i
         return  "VALUES ( " + "'" + this.id +"'" + ", " + "'" + this.description +"'" + ", " + "'" + this.category +"'" +", "  + "'" + date +"'" + ")";
 ```
 
-also note the current date is coming from:
+Also note the current date is coming from:
 
 ```java
 private final LocalDateTime date = LocalDateTime.now();
 ```
 
-- Now we have the tree data items on cassandra, lets do a query and print them out:
+- Now we have the tree data items on Cassandra, lets do a query and print them out:
 
 ```java
 //Query all data
@@ -562,7 +556,7 @@ ResultSet data = session.execute(query);
 System.out.println("Query all data on cassandra after the initial indexing:\n" + data.all());
 ```
 
-Note when we query the data from cassandra they are of type `ResultSet`.
+Note when we query the data from Cassandra, they would be of type `ResultSet`.
 
 We get:
 
@@ -573,7 +567,7 @@ Query all data on cassandra after the initial indexing:
 
 They are an exact match to what they are supposed to be.
 
-- Update one field in the table, we will change the field `Descryption` and `category` for the index id = Ron, then query all the data to compare:
+- Update one field in the table, we will change the field `Description` and `category` for the index id = Ron, then query all the data to compare:
 
 ```java
 //Update table
@@ -634,7 +628,7 @@ Query data after deleting everything:
 []
 ```
 
-- To test loggin, we have added:
+- To test logging, we have added:
 
 ```java
 static final Logger logger = LoggerFactory.getLogger(Main.class);
@@ -665,7 +659,7 @@ cluster.close();
 
 This is it, for instructions on how to run it, and clone the code go to the end, here is the code listing for `Main`
 
-####Mian.java Listing
+####Main.java Listing
 
 ```java
 package com.example;
@@ -677,9 +671,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 
-/**
- * Created by fadi on 5/18/15.
- */
 public class Main {
 
 
@@ -829,7 +820,7 @@ task copyLog(type: Copy) {
 }
 ```
 
-to install the app with all jars and an executable: 
+To install the app with all jars and an executable: 
 
 ```gradle 
 //Install/copy tasks
@@ -875,7 +866,7 @@ Query data after deleting everything:
 []
 ```
 
-also after running `var/loggong/logs` will be created, withs logs printed on `logs` file:
+Also after running `var/loggong/logs` will be created, withs logs printed on `logs` file:
 
 ```bash
 2015-05-24_12:05:05.601 [main] DEBUG com.example.Main - testing
@@ -892,15 +883,16 @@ In order to create a docker image for this project:
 
 - Create a folder called `image-todo-cass`
 
-- add a file called `Dockerfile`. `Dockerfile` will take care of the building process for your image when you run `docker build` later.
+- Add a file called `Dockerfile`. `Dockerfile` will take care of the building process for your image when you run `docker build` later.
 
+####Create and open a 'Dockerfile'
 ```bash
 cd ~/image-todo-cass
 touch Dockerfile
 open Dockerfile
 ```
 
-add the following to it:
+Add the following to it:
 
 ####Dockerfile Listing
 
@@ -950,7 +942,7 @@ touch run.sh
 open run.sh
 ```
 
-then add the following script to this shell:
+Then add the following script to this shell:
 
 ```bash
 #!/usr/bin/env bash
@@ -1004,18 +996,22 @@ example/todocass    1.0                 af11c1c4497e        About an hour ago   
 
 You can get the code for this example from github:
 
+####Clone the example
 ```bash
-git clone https://github.com/javaboon/research.git
+git clone https://github.com/MammatusTech/Cassandra-Course.git
 ```
 
 with your terminal run cassandra:
 
+####Run Cassandra
 ```bash 
 cd ~/cassandra
 bin/cassandra -f
 ```
 
 Then run `Main`:
+
+####Run the application
 ```bash
 cd ~/cassandra-crud
 gradle clean build
@@ -1026,6 +1022,7 @@ or run it from your IDEA.
 
 You should see the following:
 
+####Results
 ```bash
 Keysapace todolist is created
 
