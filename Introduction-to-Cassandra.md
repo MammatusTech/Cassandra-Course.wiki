@@ -974,6 +974,16 @@ opt/todocass/bin/run.sh
 
 `var/logging/logs` will be created.
 
+Note in order for this to run Cassandra has to running:
+
+####Run Cassandra
+
+```bash
+cd cassandra
+bin/cassandra -f
+```
+
+
 - Now we are ready to build this as a docker image:
 
 ```bash
