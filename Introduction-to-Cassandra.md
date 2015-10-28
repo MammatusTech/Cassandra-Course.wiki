@@ -231,6 +231,14 @@ If we open the file, you will see the following:
 
 The table was copied successfully to a file.
 
+Finally delete the table and keyspace:
+
+####Delete table and keyspace
+```bash
+DROP TABLE todolist
+DROP KEYSPACE mykeyspace
+```
+
 This was a brief introduction to Cassandra, a brief demonstration on how to use cqlsh to communicate with Cassandra's database; index data, query data, and copy data to a file. In the next section will show you how to use Cassandra with Java to do CRUD operations on a Todo list.
 
 ##CRUD operations on a Todolist with Cassandra via java
