@@ -314,7 +314,7 @@ mainClassName = "com.example.Main"
 dependencies {
 
 
-    compile 'com.datastax.cassandra:cassandra-driver-core:2.2.3'
+    compile 'com.datastax.cassandra:cassandra-driver-core:2.1.5'
     compile 'org.apache.cassandra:cassandra-all:2.2.3'
 
     testCompile "junit:junit:4.11"
