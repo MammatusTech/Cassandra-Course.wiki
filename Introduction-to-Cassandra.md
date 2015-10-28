@@ -845,7 +845,7 @@ To test/run it:
 ```bash
 opt/todocass/bin/todocass
 ```
-Note in order for this to work Cassandra has to running:
+Note in order for this to run Cassandra has to running:
 
 ####Run Cassandra
 
