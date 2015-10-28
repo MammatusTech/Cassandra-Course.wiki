@@ -78,31 +78,35 @@ cd cassandra
 bin/cassandra -f
 ```
 
-cqlsh lets you do CQL `Cassandra Query Language` that will interact with cassandra to insert data, execute queries, and define a schema.  
+cqlsh lets you do CQL `Cassandra Query Language` that will interact with Cassandra to insert data, execute queries, and define a schema.  
 
-To open a CQL shell and communicate to your local cassandra instance; open a new terminal:
+To open a CQL shell and communicate to your local Cassandra instance; open a new terminal:
 
+####Open a CQL shell 
 ```bash
 cqlsh
 ```
 
-you should see:
+you should see something like:
 
+####cqlsh welcome message 
 ``bash
 Connected to Test Cluster at 127.0.0.1:9042.
-[cqlsh 5.0.1 | Cassandra 2.1.5 | CQL spec 3.2.0 | Native protocol v3]
+[cqlsh 5.0.1 | Cassandra 2.2.3 | CQL spec 3.2.0 | Native protocol v3]
 Use HELP for help.
 cqlsh> 
 ```
 
-to see all the cqlsh commands:
+To see all the cqlsh commands:
 
+####To see cqlsh commands
 ```bash
 help
 ```
 
 you get:
 
+####cqlsh commands
 ```bash
 Documented shell commands:
 ===========================
@@ -122,27 +126,31 @@ ALTER_WITH                   DELETE_WHERE          TEXT_OUTPUT
 
 Create a `keyspace` which is a namespace for tables, and can create options for a set of tables:
 
+####Create a 'keyspace'
 ```bash
 CREATE KEYSPACE mykeyspace
 WITH REPLICATION = { 'class' : 'SimpleStrategy', 'replication_factor' : 1 };
 ```
 
-we just created a `keyspace` that is called `mykeyspace`.
+We just created a `keyspace` that is called `mykeyspace`.
 
 To work within `mykeyspace`:
 
+####To work within `mykeyspace` 
 ```bash
 USE mykeyspace;
 ```
 
 To create a table called todolist:
 
+####Create a table called 'todolist'
 ```bash
 CREATE TABLE todolist (name text PRIMARY KEY, task text, status text );
 ```
 
 Insert data into the table:
 
+####Insert data into 'todolist'
 ```bash
 INSERT INTO todolist (name, task, status) VALUES ('George', 'Buy a computer', 'done');
 INSERT INTO todolist (name, task, status) VALUES ('John', 'Graduate from college', 'in progress');
@@ -151,12 +159,14 @@ INSERT INTO todolist (name, task, status) VALUES ('Ron', 'Buy a car', 'Done');
 
 To query this table:
 
+####Query data from 'todolist'
 ```bash
 SELECT * FROM todolist;
 ```
 
 You should see the table:
 
+####Queried data
 ```bash
  name   | status      | task
 --------+-------------+-----------------------
@@ -170,12 +180,14 @@ You should see the table:
 
 You can request data related to one name:
 
+####Query specific data
 ```bash
 SELECT * FROM todolist WHERE name = 'John';
 ```
 
 Will return the data for only `John`:
 
+####Specific queried data
 ```bash
  name | status      | task
 ------+-------------+-----------------------
@@ -184,18 +196,21 @@ Will return the data for only `John`:
 
 You can also query the data by it `status` field, by first creating an index of `status`:
 
+####Query specific data
 ```bash
 CREATE INDEX ON todolist (status);
 ```
 
 And then query lets say the `Done` status:
 
+####Query specific data
 ```bash
 SELECT * FROM todolist WHERE status = 'Done';
 ```
 
 You will get all the todoitems that have a status of `Done`:
 
+####Specific queried data
 ```bash
  name   | status | task
 --------+--------+----------------
@@ -203,21 +218,22 @@ You will get all the todoitems that have a status of `Done`:
     Ron |   Done |      Buy a car
 ```
 
-We can copy the data in the table `todolist` to a file, i called `testcopy` located in `~/cassandra/testcopy`:
+We can copy the data in the table `todolist` to a file. I copied the data to a file called `testcopy` located in `~/cassandra/testcopy`:
 
+####Copy data to a file
 ```bash
 COPY todolist (name,task, status) TO '~/cassandra/testcopy';
 ```
 
-if we open the file, you will see the following:
+If we open the file, you will see the following:
 
 ![](http://3.bp.blogspot.com/-IFE6gg1F3ZQ/VVql0_fCb9I/AAAAAAAAAGg/IipKWO9wQl0/s1600/Screen%2BShot%2B2015-05-18%2Bat%2B7.53.52%2BPM.png)
 
 The table was copied successfully to a file.
 
-This was a brief intro into cassandra, a brief demonstration on how to use cqlsh to communicate with cassandra's database; index data, query data, and copy data to a file. In the next section will show how to use cassandra with java to do CRUD operations on a todolist.
+This was a brief introduction to Cassandra, a brief demonstration on how to use cqlsh to communicate with Cassandra's database; index data, query data, and copy data to a file. In the next section will show you how to use Cassandra with Java to do CRUD operations on a Todo list.
 
-##CRUD operations on a todo list with cassandra via java
+##CRUD operations on a Todolist with Cassandra via java
 
 In this example, we will create a `todoitem` object that holds the following fields:
 
@@ -226,6 +242,7 @@ In this example, we will create a `todoitem` object that holds the following fie
 - category (category of task)
 - Date (system's date and time)
 
+####TodoItem.java Listing
 ```java
 public class TodoItem {
 
@@ -245,7 +262,7 @@ public class TodoItem {
     }
 ```
 
-we will create three `todoitem` objects, post them to a cassandra table via java, then do CRUD operations on them.
+We will create three `todoitem` objects, post them to a cassandra table via java, then do CRUD operations on them.
 in detail this this is what will do:
 
 - post the three items to casssandra
